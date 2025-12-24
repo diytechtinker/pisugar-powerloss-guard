@@ -1,0 +1,24 @@
+[Unit]
+Description=PiSugar power-loss battery guard (6 checks, shutdown if <4 above 10%%)
+Wants=network.target
+After=network.target
+
+# If your distro has pisugar-server.service, you can uncomment:
+# Wants=pisugar-server.service
+# After=pisugar-server.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/pisugar_powerloss_guard.py
+Restart=always
+RestartSec=5
+User=root
+
+# Hardening (safe defaults)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
